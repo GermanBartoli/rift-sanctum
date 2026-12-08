@@ -1,11 +1,25 @@
-# Rift Sanctum
+<p align="center"><img src="public/favicon.svg" alt="Rift Sanctum" width="104" /></p>
 
-**Un santuario de League of Legends para explorar perfiles por región y personalizar su presentación.**
+<h1 align="center">Rift Sanctum</h1>
 
-[![Repositorio](https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github)](https://github.com/GermanBartoli/rift-sanctum)
-[![Verificaciones](https://github.com/GermanBartoli/rift-sanctum/actions/workflows/cloudflare.yml/badge.svg)](https://github.com/GermanBartoli/rift-sanctum/actions/workflows/cloudflare.yml)
+<p align="center"><strong>Un santuario de League of Legends para explorar perfiles por región y personalizar su presentación.</strong></p>
 
-[Abrir en Cloudflare](https://rift-sanctum.pages.dev/) · [Abrir en GitHub Pages](https://germanbartoli.github.io/rift-sanctum/) · [Empezar](#primeros-pasos) · [Mapa del repositorio](#mapa-del-repositorio) · [Autoría](#autoría-de-esta-documentación)
+<p align="center">
+  <a href="https://github.com/GermanBartoli/rift-sanctum/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/rift-sanctum?label=versión&amp;style=flat-square&amp;color=56418c" alt="Última versión publicada" /></a>
+  <img src="https://img.shields.io/badge/Proyecto-League%20of%20Legends-56418c?style=flat-square" alt="Proyecto · League of Legends" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Perfiles%20regionales-56418c?style=flat-square" alt="Función · Perfiles regionales" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Partidas%20en%20vivo-56418c?style=flat-square" alt="Función · Partidas en vivo" />
+  <a href="https://github.com/GermanBartoli/rift-sanctum"><img src="https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github" alt="Repositorio" /></a>
+  <a href="https://github.com/GermanBartoli/rift-sanctum/actions/workflows/cloudflare.yml"><img src="https://github.com/GermanBartoli/rift-sanctum/actions/workflows/cloudflare.yml/badge.svg" alt="Verificaciones" /></a>
+</p>
+
+<p align="center">
+  <a href="https://rift-sanctum.pages.dev/">Abrir en Cloudflare</a> ·
+  <a href="https://germanbartoli.github.io/rift-sanctum/">Abrir en GitHub Pages</a> ·
+  <a href="#primeros-pasos">Empezar</a> ·
+  <a href="#mapa-del-repositorio">Mapa del repositorio</a> ·
+  <a href="#autoría-de-esta-documentación">Autoría</a>
+</p>
 
 ![Vista del proyecto: Rift Sanctum](docs/images/vista-actual.jpg)
 
