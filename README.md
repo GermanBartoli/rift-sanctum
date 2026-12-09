@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/GermanBartoli/rift-sanctum/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/rift-sanctum?label=versi%C3%B3n&amp;style=flat-square&amp;color=56418c" alt="Última versión publicada" /></a>
+  <img src="https://img.shields.io/badge/Tecnolog%C3%ADa-HTML%20%2B%20JavaScript-56418c?style=flat-square" alt="Tecnología · HTML + JavaScript" />
   <img src="https://img.shields.io/badge/Proyecto-League%20of%20Legends-56418c?style=flat-square" alt="Proyecto · League of Legends" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Perfiles%20regionales-56418c?style=flat-square" alt="Función · Perfiles regionales" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Partidas%20en%20vivo-56418c?style=flat-square" alt="Función · Partidas en vivo" />
