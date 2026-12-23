@@ -2,7 +2,7 @@
 
 ## Primera etapa: el perfil
 
-La aplicación es estática y se publica en Cloudflare Pages. `profile.js` separa los valores transcritos de las capturas de la presentación. `catalog.json` contiene los metadatos de la colección; las imágenes se solicitan al navegar por ella. La paginación limita cada página a 24 elementos y las miniaturas usan carga diferida.
+La aplicación es estática y se publica en Workers con Static Assets. `profile.js` separa los valores transcritos de las capturas de la presentación. `catalog.json` contiene los metadatos de la colección; las imágenes se solicitan al navegar por ella. La paginación limita cada página a 24 elementos y las miniaturas usan carga diferida.
 
 La apariencia usa tres identificadores: `background`, `icon` y `frame`. Antes de aplicarlos se comprueba que existan en el catálogo. El navegador persiste esos identificadores bajo `rift-sanctum:appearance:v1`; no almacena URLs arbitrarias ni datos de autenticación. Un valor inexistente o dañado vuelve al original. Si el navegador impide escribir en almacenamiento local, se informa y los cambios siguen visibles durante la sesión.
 

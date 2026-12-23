@@ -4,7 +4,7 @@ Antes de cambiar las integraciones de Riot, leer [las políticas del proyecto](d
 
 Proyecto personal. Antes de modificar el despliegue, leer [docs/despliegue.md](docs/despliegue.md).
 
-Los pushes a main ejecutan pruebas, build y publicación en Cloudflare Pages mediante GitHub Actions. Preservar CRLF.
+Los pushes a main ejecutan pruebas, build y publicación en Cloudflare Workers mediante GitHub Actions. Preservar CRLF.
 
 ## WakaTime
 

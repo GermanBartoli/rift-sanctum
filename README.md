@@ -92,7 +92,7 @@ public/
   data/catalog.json   Catálogo generado de recursos
   assets/             Arte original del juego para el perfil inicial
   favicon.svg         Identidad visual de Rift Sanctum
-  _headers            Cabeceras para Cloudflare Pages
+  _headers            Cabeceras para los archivos estáticos
 scripts/
   catalog.mjs         Actualiza el catálogo desde CommunityDragon
   build.mjs           Valida y prepara la publicación
@@ -122,7 +122,7 @@ La solapa **Tu santuario** busca un Riot ID de LAS mediante `functions/api/playe
 
 ## Publicación
 
-Los pushes a `main` ejecutan pruebas, build y publicación en **Cloudflare Pages** mediante GitHub Actions. Requiere configurar secretos: ver [publicación automática](docs/despliegue.md).
+Los pushes a `main` ejecutan pruebas, build y publicación en **Cloudflare Workers** mediante GitHub Actions. Requiere configurar secretos: ver [publicación automática](docs/despliegue.md).
 
 ## Autoría y recursos
 
@@ -134,7 +134,7 @@ Rift Sanctum es un proyecto de fans independiente y no está afiliado ni respald
 
 Honor, trofeos y estandartes se eligen desde el personalizador y se guardan junto con el fondo, icono y marco. Los marcos locales están recortados a su área visible. El inicio ocupa al menos la altura disponible de la ventana.
 
-Para publicar con la sesión de Cloudflare autenticada: `pnpm dlx wrangler pages deploy dist --project-name rift-sanctum`. La carpeta `functions` debe permanecer junto a `dist` al ejecutar el comando.
+La publicación se ejecuta desde GitHub Actions después de verificar el sitio.
 
 ## Perfiles consultados y personalización actual
 
@@ -166,3 +166,7 @@ Los commits de esta revisión incluyen `Co-authored-by: Codex <noreply@openai.co
 ## Guías y comunidad
 
 [Guía de uso](GUIA_DE_USO.md) · [Preguntas frecuentes](PREGUNTAS_FRECUENTES.md) · [Cómo colaborar](CONTRIBUTING.md) · [Código de conducta](CODE_OF_CONDUCT.md)
+
+## Publicación en Cloudflare
+
+GitHub Actions publica el sitio en Workers con Static Assets. Pages conserva la dirección https://rift-sanctum.pages.dev/ y reenvía las solicitudes al Worker privado mediante un enlace de servicio. No hay redirección ni un segundo dominio público.
