@@ -1371,6 +1371,9 @@ select {
     justify-content: center;
     margin-top: 16px;
   }
+  .sanctum:has(.detail-panel:not([hidden])) {
+    z-index: 6;
+  }
   .detail-panel {
     position: fixed;
     left: 4%;

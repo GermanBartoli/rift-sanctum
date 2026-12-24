@@ -317,6 +317,7 @@ function openPanel(trigger, panel) {
 }
 for (const [trigger, panel] of panelPairs) {
   const scheduleClose = () => {
+    clearTimeout(hideTimer);
     hideTimer = setTimeout(() => {
       if (
         !$(panel).matches(":hover") &&

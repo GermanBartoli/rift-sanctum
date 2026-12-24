@@ -218,7 +218,7 @@ function renderPlayer(data) {
     trigger.setAttribute('aria-controls', panel.id);
     trigger.setAttribute('aria-expanded', 'false');
     const open = () => { closePanels(); panel.hidden = false; trigger.setAttribute('aria-expanded', 'true'); };
-    const schedule = () => { timer = setTimeout(() => { if (!panel.matches(':hover') && !trigger.matches(':hover') && !panel.contains(document.activeElement) && document.activeElement !== trigger) closePanels(); }, 220); };
+    const schedule = () => { clearTimeout(timer); timer = setTimeout(() => { if (!panel.matches(':hover') && !trigger.matches(':hover') && !panel.contains(document.activeElement) && document.activeElement !== trigger) closePanels(); }, 220); };
     const cerrar = panel.querySelector('.panel-close');
     trigger.onclick = evento => {
       open();
