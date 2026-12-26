@@ -1,4 +1,5 @@
 import {onRequestGet as jugador} from '../functions/api/player.js';
+import { consultarForja } from './riot-local.mjs';
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
@@ -19,7 +20,9 @@ createServer(async (req, res) => {
     const rutas = {'/api/player':jugador};
     if (Object.hasOwn(rutas,url.pathname)) {
       if (req.method !== 'GET') { res.writeHead(405).end(); return; }
-      const resultado = await rutas[url.pathname]({desarrolloLocal:true,request:new Request(url),env:{RIOT_API_KEY:process.env.RIOT_API_KEY}});
+      const resultado = process.env.RIOT_LOCAL_COMPARTIDO === '1'
+        ? await consultarForja(url.searchParams)
+        : await rutas[url.pathname]({desarrolloLocal:true,request:new Request(url),env:{RIOT_API_KEY:process.env.RIOT_API_KEY}});
       res.writeHead(resultado.status,Object.fromEntries(resultado.headers));
       res.end(await resultado.text());
       return;

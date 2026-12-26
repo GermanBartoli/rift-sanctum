@@ -328,14 +328,17 @@ export async function perfil(ctx) {
     updatedAt: new Date().toISOString(),
   };
 }
+export function perfilClasico({ name, level, icon, ranks, masteries, masteryScore, matches, warnings, updatedAt }) {
+  return {
+    name, level, icon, ranks, masteries, masteryScore, warnings, updatedAt,
+    matches: matches.map(({ id, date, duration, mode, champion, win, kills, deaths, assists }) =>
+      ({ id, date, duration, mode, champion, win, kills, deaths, assists })),
+  };
+}
+
 export async function privadaJugador(ctx, accion) {
   if (accion === "clasico") {
-    const { name, level, icon, ranks, masteries, masteryScore, matches, warnings, updatedAt } = await perfil(ctx);
-    return {
-      name, level, icon, ranks, masteries, masteryScore, warnings, updatedAt,
-      matches: matches.map(({ id, date, duration, mode, champion, win, kills, deaths, assists }) =>
-        ({ id, date, duration, mode, champion, win, kills, deaths, assists })),
-    };
+    return perfilClasico(await perfil(ctx));
   }
   if (accion === "perfil") return perfil(ctx);
   if (accion === "cronologia") {

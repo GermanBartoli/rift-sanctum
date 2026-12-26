@@ -15,6 +15,10 @@ En los secretos de Actions del repositorio deben existir:
 
 No guardar valores en archivos. La sesión local de Wrangler y la conexión de Cloudflare en Codex no autentican GitHub Actions. La clave pública aprobada para Rift se configura en el Worker como `RIOT_PRODUCTION_API_KEY`. El servidor local usa `RIOT_API_KEY` para el desarrollo privado.
 
+## Pruebas privadas con Forja del Invocador
+
+Con Forja en `127.0.0.1:4173`, iniciar Rift con `RIOT_LOCAL_COMPARTIDO=1` y `PORT=4174` en el entorno de `pnpm run dev`. Rift consulta la API local de Forja y conserva el formato del perfil clásico. Solo Forja recibe la clave de desarrollo en memoria. Al renovar la clave de 24 horas, reiniciar únicamente el servidor local de Forja con el nuevo valor. El modo compartido es exclusivo del servidor de desarrollo.
+
 ## Error de autenticación 10000
 
 El intento 2 de la ejecución `41054629898` del 30/10/2026 pasó las seis pruebas y el build, pero Cloudflare rechazó la consulta al proyecto con `Authentication error [code: 10000]`. Ambos secretos estaban presentes; eso no garantiza que sus valores sean válidos ni que tengan permisos suficientes.
