@@ -32,8 +32,7 @@ export function boton(texto, accion) {
 export function opciones(etiqueta, valores, cambio) {
   const cont = nodo("label", etiqueta);
   const select = nodo("select");
-  for (const [clave, nombre] of Object.entries(valores))
-    select.add(new Option(nombre, clave));
+  for (const [clave, nombre] of Object.entries(valores)) select.add(new Option(nombre, clave));
   select.addEventListener("change", () => cambio(select.value));
   cont.append(select);
   return cont;
@@ -115,15 +114,11 @@ const divisiones = {
 function explorarOro(frames) {
   const panel = nodo("figure", null, "riot-oro");
   const puntos = frames.filter(
-    (f) =>
-      Number.isFinite(f.equipos?.[100]) && Number.isFinite(f.equipos?.[200]),
+    (f) => Number.isFinite(f.equipos?.[100]) && Number.isFinite(f.equipos?.[200]),
   );
   if (puntos.length < 2) return panel;
   const maxTiempo = Math.max(1, puntos.at(-1).tiempo);
-  const maxOro = Math.max(
-    1,
-    ...puntos.flatMap((p) => [p.equipos[100], p.equipos[200]]),
-  );
+  const maxOro = Math.max(1, ...puntos.flatMap((p) => [p.equipos[100], p.equipos[200]]));
   const espacio = "http://www.w3.org/2000/svg";
   const grafico = document.createElementNS(espacio, "svg");
   grafico.setAttribute("viewBox", "0 0 600 145");
@@ -137,10 +132,7 @@ function explorarOro(frames) {
       "points",
       puntos
         .map((p) =>
-          [
-            8 + (584 * p.tiempo) / maxTiempo,
-            137 - (129 * p.equipos[equipo]) / maxOro,
-          ].join(","),
+          [8 + (584 * p.tiempo) / maxTiempo, 137 - (129 * p.equipos[equipo]) / maxOro].join(","),
         )
         .join(" "),
     );
@@ -186,9 +178,7 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
   const objeto = (id) => catalogo.objetos[id] || "Objeto " + id;
   const parametros = { id: datos.name, region };
   const consulta =
-    lector ||
-    ((accion, extra = {}) =>
-      pedir("/api/player", { ...parametros, accion, ...extra }));
+    lector || ((accion, extra = {}) => pedir("/api/player", { ...parametros, accion, ...extra }));
   const nav = nodo("div", null, "riot-controles"),
     contenido = nodo("div");
   destino.classList.add("riot-panel");
@@ -199,14 +189,11 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
     dias = "0",
     avisos = datos.warnings || [];
   function clasificacion() {
-    if (!datos.ranks.length)
-      return nodo("p", "Sin clasificación en las colas disponibles.");
+    if (!datos.ranks.length) return nodo("p", "Sin clasificación en las colas disponibles.");
     return tabla(
       ["Cola", "Rango", "LP", "Victorias", "Derrotas", "Victorias %"],
       datos.ranks.map((r) => [
-        { RANKED_SOLO_5x5: "Solo/Dúo", RANKED_FLEX_SR: "Flexible" }[
-          r.queueType
-        ] || r.queueType,
+        { RANKED_SOLO_5x5: "Solo/Dúo", RANKED_FLEX_SR: "Flexible" }[r.queueType] || r.queueType,
         (divisiones[r.tier] || r.tier) + " " + r.rank,
         numero(r.leaguePoints),
         numero(r.wins),
@@ -227,9 +214,7 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
     let orden = "puntos";
     function pintar() {
       const filtrada = lista.filter((m) =>
-        campeon(m.championId)
-          .toLocaleLowerCase()
-          .includes(filtro.value.toLocaleLowerCase()),
+        campeon(m.championId).toLocaleLowerCase().includes(filtro.value.toLocaleLowerCase()),
       );
       const clave = {
         puntos: "championPoints",
@@ -238,11 +223,7 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
       }[orden];
       filtrada.sort((a, b) => b[clave] - a[clave]);
       cuerpo.replaceChildren(
-        nodo(
-          "p",
-          numero(filtrada.length) +
-            (filtrada.length === 1 ? " campeón" : " campeones"),
-        ),
+        nodo("p", numero(filtrada.length) + (filtrada.length === 1 ? " campeón" : " campeones")),
         tabla(
           ["Campeón", "Nivel", "Puntos", "Última partida"],
           filtrada.map((m) => [
@@ -251,10 +232,7 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
                 const d = await consulta("maestria", { campeon: m.championId }),
                   res = nodo("div");
                 res.append(
-                  nodo(
-                    "h4",
-                    campeon(m.championId) + " · Nivel " + numero(d.nivel),
-                  ),
+                  nodo("h4", campeon(m.championId) + " · Nivel " + numero(d.nivel)),
                   nodo(
                     "p",
                     numero(d.puntos) +
@@ -263,27 +241,16 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
                       " para el próximo nivel · Marcas necesarias: " +
                       numero(d.marcas),
                   ),
-                  nodo(
-                    "p",
-                    "Notas del hito: " +
-                      (d.grados.join(", ") || "Sin notas registradas"),
-                  ),
+                  nodo("p", "Notas del hito: " + (d.grados.join(", ") || "Sin notas registradas")),
                 );
                 if (Object.keys(d.notas).length)
-                  res.append(
-                    tabla(
-                      ["Nota requerida", "Cantidad"],
-                      Object.entries(d.notas),
-                    ),
-                  );
+                  res.append(tabla(["Nota requerida", "Cantidad"], Object.entries(d.notas)));
                 return res;
               }),
             ),
             numero(m.championLevel),
             numero(m.championPoints),
-            m.lastPlayTime
-              ? new Date(m.lastPlayTime).toLocaleDateString("es-AR")
-              : "—",
+            m.lastPlayTime ? new Date(m.lastPlayTime).toLocaleDateString("es-AR") : "—",
           ]),
         ),
       );
@@ -310,74 +277,70 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
       cuerpo = nodo("div");
     const nombre = (id) =>
       partida.participantes?.find((p) => p.numero === id)?.campeon || "Entorno";
-    return consulta("cronologia", { partida: partida.id }).then(
-      ({ eventos, oro }) => {
-        const curva = nodo("details");
-        curva.append(
-          nodo("summary", "Evolución del oro por minuto"),
-          tabla(
-            ["Minuto", "Equipo azul", "Equipo rojo", "Diferencia azul"],
-            oro.map((f) => [
-              Math.floor(f.tiempo / 60000),
-              numero(f.equipos[100]),
-              numero(f.equipos[200]),
-              numero(f.equipos[100] - f.equipos[200]),
-            ]),
-          ),
-        );
-        vista.append(explorarOro(oro), curva);
-        function filtrar(grupo) {
-          const filas = eventos
-            .filter((e) => grupo === "todos" || e.tipo === grupo)
-            .map((e) => {
-              let accion;
-              switch (e.tipo) {
-                case "CHAMPION_KILL":
-                  accion = "Eliminó a " + nombre(e.objetivo);
-                  break;
-                case "ITEM_PURCHASED":
-                  accion = "Compró " + objeto(e.objeto);
-                  break;
-                case "SKILL_LEVEL_UP":
-                  accion =
-                    "Subió " +
-                    (["", "Q", "W", "E", "R"][e.habilidad] || "una habilidad");
-                  break;
-                case "BUILDING_KILL":
-                  accion = "Derribó " + e.edificio;
-                  break;
-                default:
-                  accion = "Consiguió " + e.monstruo;
-              }
-              return [
-                Math.floor(e.tiempo / 60000) +
-                  ":" +
-                  String(Math.floor(e.tiempo / 1000) % 60).padStart(2, "0"),
-                nombre(e.autor),
-                accion,
-              ];
-            });
-          cuerpo.replaceChildren(tabla(["Tiempo", "Campeón", "Evento"], filas));
-        }
-        vista.append(
-          opciones(
-            "Eventos",
-            {
-              CHAMPION_KILL: "Eliminaciones",
-              ELITE_MONSTER_KILL: "Monstruos épicos",
-              BUILDING_KILL: "Estructuras",
-              ITEM_PURCHASED: "Compras",
-              SKILL_LEVEL_UP: "Habilidades",
-              todos: "Todos",
-            },
-            filtrar,
-          ),
-          cuerpo,
-        );
-        filtrar("CHAMPION_KILL");
-        return vista;
-      },
-    );
+    return consulta("cronologia", { partida: partida.id }).then(({ eventos, oro }) => {
+      const curva = nodo("details");
+      curva.append(
+        nodo("summary", "Evolución del oro por minuto"),
+        tabla(
+          ["Minuto", "Equipo azul", "Equipo rojo", "Diferencia azul"],
+          oro.map((f) => [
+            Math.floor(f.tiempo / 60000),
+            numero(f.equipos[100]),
+            numero(f.equipos[200]),
+            numero(f.equipos[100] - f.equipos[200]),
+          ]),
+        ),
+      );
+      vista.append(explorarOro(oro), curva);
+      function filtrar(grupo) {
+        const filas = eventos
+          .filter((e) => grupo === "todos" || e.tipo === grupo)
+          .map((e) => {
+            let accion;
+            switch (e.tipo) {
+              case "CHAMPION_KILL":
+                accion = "Eliminó a " + nombre(e.objetivo);
+                break;
+              case "ITEM_PURCHASED":
+                accion = "Compró " + objeto(e.objeto);
+                break;
+              case "SKILL_LEVEL_UP":
+                accion = "Subió " + (["", "Q", "W", "E", "R"][e.habilidad] || "una habilidad");
+                break;
+              case "BUILDING_KILL":
+                accion = "Derribó " + e.edificio;
+                break;
+              default:
+                accion = "Consiguió " + e.monstruo;
+            }
+            return [
+              Math.floor(e.tiempo / 60000) +
+                ":" +
+                String(Math.floor(e.tiempo / 1000) % 60).padStart(2, "0"),
+              nombre(e.autor),
+              accion,
+            ];
+          });
+        cuerpo.replaceChildren(tabla(["Tiempo", "Campeón", "Evento"], filas));
+      }
+      vista.append(
+        opciones(
+          "Eventos",
+          {
+            CHAMPION_KILL: "Eliminaciones",
+            ELITE_MONSTER_KILL: "Monstruos épicos",
+            BUILDING_KILL: "Estructuras",
+            ITEM_PURCHASED: "Compras",
+            SKILL_LEVEL_UP: "Habilidades",
+            todos: "Todos",
+          },
+          filtrar,
+        ),
+        cuerpo,
+      );
+      filtrar("CHAMPION_KILL");
+      return vista;
+    });
   }
   function detalle(m) {
     const fila = nodo("details", null, "riot-partida"),
@@ -399,19 +362,13 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
       titulo.append(img);
     }
     titulo.append(
-      nodo(
-        "strong",
-        m.win ? "Victoria" : "Derrota",
-        m.win ? "riot-gana" : "riot-pierde",
-      ),
+      nodo("strong", m.win ? "Victoria" : "Derrota", m.win ? "riot-gana" : "riot-pierde"),
       nodo("b", m.champion),
       nodo("span", [m.kills, m.deaths, m.assists].join(" / ")),
       nodo("span", nombresCola[m.cola] || m.mode),
       nodo(
         "span",
-        Math.floor(m.duration / 60) +
-          " min · " +
-          new Date(m.date).toLocaleDateString("es-AR"),
+        Math.floor(m.duration / 60) + " min · " + new Date(m.date).toLocaleDateString("es-AR"),
       ),
     );
     fila.append(titulo);
@@ -437,19 +394,14 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
         }
         fila.append(nodo("h4", "Objetos finales · " + m.champion), equipo);
       }
-      const equipos = [
-        ...new Set((m.participantes || []).map((p) => p.equipo)),
-      ];
+      const equipos = [...new Set((m.participantes || []).map((p) => p.equipo))];
       for (const id of equipos) {
         const equipo = m.equipos?.find((e) => e.equipo === id);
         fila.append(
           nodo(
             "h4",
-            (id === 100
-              ? "Equipo azul"
-              : id === 200
-                ? "Equipo rojo"
-                : "Equipo " + id) + (equipo?.victoria ? " · Victoria" : ""),
+            (id === 100 ? "Equipo azul" : id === 200 ? "Equipo rojo" : "Equipo " + id) +
+              (equipo?.victoria ? " · Victoria" : ""),
           ),
         );
         const objetivos = equipo?.objetivos;
@@ -560,8 +512,7 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
       ].join(" ");
       lista.replaceChildren(...partidas.map(detalle));
       pie.replaceChildren();
-      if (siguiente != null)
-        pie.append(boton("Cargar más partidas", () => pagina(siguiente)));
+      if (siguiente != null) pie.append(boton("Cargar más partidas", () => pagina(siguiente)));
     }
     const filtro = opciones(
       "Cola",
@@ -615,12 +566,8 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
       nodo(
         "p",
         numero(partidas.length) +
-          (partidas.length === 1
-            ? " partida del filtro actual."
-            : " partidas del filtro actual.") +
-          (siguiente != null
-            ? " Podés ampliar la muestra con «Cargar más partidas»."
-            : ""),
+          (partidas.length === 1 ? " partida del filtro actual." : " partidas del filtro actual.") +
+          (siguiente != null ? " Podés ampliar la muestra con «Cargar más partidas»." : ""),
       ),
     );
     if (!partidas.length) return panel;
@@ -670,9 +617,7 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
       const jugador = m.jugador;
       if (!jugador) continue;
       for (const id of new Set(
-        m.mode === "CHERRY" || m.cola === 1700 || m.cola === 1710
-          ? []
-          : jugador.objetos || [],
+        m.mode === "CHERRY" || m.cola === 1700 || m.cola === 1710 ? [] : jugador.objetos || [],
       )) {
         const dato = compras.get(id) || [0, 0];
         dato[0]++;
@@ -707,14 +652,10 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
         nodo("h4", "Runas clave"),
         tabla(
           ["Runa", "Partidas"],
-          [...runas]
-            .sort((a, b) => b[1] - a[1])
-            .map(([id, n]) => [catalogo.runas[id] || id, n]),
+          [...runas].sort((a, b) => b[1] - a[1]).map(([id, n]) => [catalogo.runas[id] || id, n]),
         ),
       );
-    const repetidos = [...socios]
-      .filter(([, n]) => n > 1)
-      .sort((a, b) => b[1] - a[1]);
+    const repetidos = [...socios].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]);
     if (repetidos.length)
       panel.append(
         nodo("h4", "Compañeros que coincidieron en varias partidas"),
@@ -758,7 +699,9 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
       const previas = JSON.parse(localStorage.getItem(clave) || "[]");
       if (Array.isArray(previas))
         capturas = previas.filter((c) => c?.fecha && Array.isArray(c.rangos));
-    } catch {}
+    } catch {
+      capturas = [];
+    }
     const fecha = datos.updatedAt.slice(0, 10);
     const hoy = {
       fecha,
@@ -844,20 +787,13 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
   }
   async function vivo() {
     const d = await consulta("en-vivo");
-    if (!d)
-      return nodo(
-        "p",
-        "Este jugador no tiene una partida observable en curso.",
-      );
+    if (!d) return nodo("p", "Este jugador no tiene una partida observable en curso.");
     const panel = nodo("div");
     panel.append(
       nodo("h4", d.modo),
       tabla(
         ["Equipo", "Campeón"],
-        d.participantes.map((p) => [
-          p.equipo === 100 ? "Azul" : "Rojo",
-          campeon(p.campeon),
-        ]),
+        d.participantes.map((p) => [p.equipo === 100 ? "Azul" : "Rojo", campeon(p.campeon)]),
       ),
       nodo("p", "Bloqueos: " + (d.bloqueos.map(campeon).join(", ") || "—")),
     );
@@ -873,8 +809,7 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
     ["En vivo", vivo],
   ]) {
     const b = boton(nombre, () => {
-      for (const el of nav.children)
-        el.setAttribute("aria-pressed", String(el === b));
+      for (const el of nav.children) el.setAttribute("aria-pressed", String(el === b));
       cargar(contenido, tarea);
     });
     nav.append(b);
