@@ -66,6 +66,8 @@ Los recursos del perfil original se incluyen localmente. El resto de la colecci√
 
 ## Ejecutar en tu computadora
 
+`pnpm test` usa [Bun 1.5.0](https://bun.com/docs/installation) con aislamiento por archivo. Para ejecutar las mismas pruebas con Node.js, us√° `pnpm run test:node`.
+
 Requiere **Node.js 22 o superior**. No hace falta instalar paquetes para ejecutar el proyecto.
 
 ```bash

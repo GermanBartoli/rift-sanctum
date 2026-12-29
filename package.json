@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --test",
+    "test": "bun test --isolate --no-env-file --no-install ./tests/",
+    "test:node": "node --test",
     "catalog": "node scripts/catalog.mjs"
   },
   "engines": {
