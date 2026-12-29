@@ -7,6 +7,9 @@
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
+    "lint": "bun lint --no-script",
+    "fmt": "bun fmt --no-script --changed=HEAD \"**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\"",
+    "fmt:check": "bun run fmt --check",
     "test": "bun test --isolate --no-env-file --no-install ./tests/",
     "test:node": "node --test",
     "catalog": "node scripts/catalog.mjs"
